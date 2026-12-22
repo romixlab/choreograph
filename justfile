@@ -17,7 +17,7 @@ lint:
     cargo clippy --workspace --all-targets --all-features -- -D warnings
     cargo fmt --all --check
     # no C: no -sys crate, no cc, cmake or bindgen in the build (AGENTS.md)
-    ! cargo tree --workspace --all-features -e normal,build --prefix none | rg -q '^(cc|cmake|bindgen|[a-z0-9_-]+-sys) '
+    ! cargo tree --workspace --all-features -e normal,build --prefix none | grep -qE '^(cc|cmake|bindgen|[a-z0-9_-]+-sys) '
 
 # Build and put the choreograph and choreographd binaries on PATH once: through our internal install tool
 # when it's there, else cargo install
